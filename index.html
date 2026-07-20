@@ -1,0 +1,5053 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+<meta
+name="theme-color"
+content="#155c68"
+
+>
+
+<title>JEJU ISLAND · 6D5N</title>
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+:root {
+
+  --bg: #f3f7f6;
+
+  --card: #ffffff;
+
+  --text: #17353c;
+
+  --muted: #789096;
+
+  --sea: #2f8f9d;
+
+  --sea-dark: #155c68;
+
+  --sea-light: #e4f2f1;
+
+  --border: #e0eaea;
+
+  --danger: #d86d6d;
+
+  --gold: #d6a74b;
+
+  --shadow:
+    0 10px 30px
+    rgba(20,65,75,.09);
+
+}
+
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+
+html {
+
+  scroll-behavior: smooth;
+
+}
+
+
+body {
+
+  margin: 0;
+
+  background:
+
+    linear-gradient(
+
+      180deg,
+
+      #dff0f1 0px,
+
+      var(--bg) 360px
+
+    );
+
+  color: var(--text);
+
+  font-family:
+
+    -apple-system,
+
+    BlinkMacSystemFont,
+
+    "Noto Sans TC",
+
+    "PingFang TC",
+
+    "Microsoft JhengHei",
+
+    sans-serif;
+
+  line-height: 1.6;
+
+}
+
+
+button,
+
+input,
+
+textarea {
+
+  font: inherit;
+
+}
+
+
+button {
+
+  cursor: pointer;
+
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+#login-screen {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 22px;
+
+  background:
+
+    linear-gradient(
+
+      135deg,
+
+      #155c68,
+
+      #2f8f9d
+
+    );
+
+}
+
+
+.login-box {
+
+  width: 100%;
+
+  max-width: 390px;
+
+  padding: 34px 26px 28px;
+
+  text-align: center;
+
+  background: rgba(255,255,255,.96);
+
+  border-radius: 28px;
+
+  box-shadow:
+
+    0 20px 60px
+
+    rgba(0,0,0,.2);
+
+}
+
+
+.login-logo {
+
+  width: 76px;
+
+  height: 76px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin: 0 auto 18px;
+
+  color: white;
+
+  background:
+
+    linear-gradient(
+
+      135deg,
+
+      #2f8f9d,
+
+      #155c68
+
+    );
+
+  border-radius: 24px;
+
+  font-size: 35px;
+
+}
+
+
+.login-box h1 {
+
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 28px;
+
+  letter-spacing: 1px;
+
+}
+
+
+.login-subtitle {
+
+  margin: 7px 0 25px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+}
+
+
+.password-wrapper {
+
+  position: relative;
+
+}
+
+
+#password-input {
+
+  width: 100%;
+
+  padding: 14px 48px 14px 15px;
+
+  color: var(--text);
+
+  background: #f7faf9;
+
+  border: 1px solid var(--border);
+
+  border-radius: 13px;
+
+  outline: none;
+
+  font-size: 16px;
+
+}
+
+
+#password-input:focus {
+
+  border-color: var(--sea);
+
+  box-shadow:
+
+    0 0 0 3px
+
+    rgba(47,143,157,.12);
+
+}
+
+
+.password-toggle {
+
+  position: absolute;
+
+  top: 50%;
+
+  right: 9px;
+
+  width: 34px;
+
+  height: 34px;
+
+  transform: translateY(-50%);
+
+  color: var(--muted);
+
+  background: transparent;
+
+  border: none;
+
+}
+
+
+.login-button {
+
+  width: 100%;
+
+  margin-top: 14px;
+
+  padding: 14px;
+
+  color: white;
+
+  background: var(--sea-dark);
+
+  border: none;
+
+  border-radius: 13px;
+
+  font-weight: 800;
+
+}
+
+
+.login-button:active {
+
+  transform: scale(.98);
+
+}
+
+
+.login-error {
+
+  min-height: 23px;
+
+  margin-top: 12px;
+
+  color: var(--danger);
+
+  font-size: 12px;
+
+}
+
+
+.login-hint {
+
+  margin-top: 20px;
+
+  padding-top: 17px;
+
+  color: var(--muted);
+
+  border-top: 1px solid var(--border);
+
+  font-size: 11px;
+
+}
+
+
+#app {
+
+  display: none;
+
+}
+
+
+/* =====================================================
+   APP
+===================================================== */
+
+.app {
+
+  width: 100%;
+
+  max-width: 760px;
+
+  margin: auto;
+
+  padding-bottom: 110px;
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+  position: relative;
+
+  min-height: 430px;
+
+  padding: 28px 22px;
+
+  color: white;
+
+  overflow: hidden;
+
+  background:
+
+    linear-gradient(
+
+      180deg,
+
+      rgba(13,65,77,.15),
+
+      rgba(8,39,48,.82)
+
+    ),
+
+    linear-gradient(
+
+      135deg,
+
+      #3298a4,
+
+      #17424d
+
+    );
+
+  border-radius: 0 0 34px 34px;
+
+}
+
+
+.hero::before {
+
+  content: "JEJU";
+
+  position: absolute;
+
+  right: -18px;
+
+  top: 55px;
+
+  font-size: 100px;
+
+  line-height: 1;
+
+  font-weight: 900;
+
+  letter-spacing: -9px;
+
+  opacity: .08;
+
+}
+
+
+.hero-content {
+
+  position: relative;
+
+  z-index: 1;
+
+  min-height: 370px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: flex-end;
+
+}
+
+
+.eyebrow {
+
+  margin-bottom: 10px;
+
+  font-size: 11px;
+
+  letter-spacing: 3px;
+
+  opacity: .72;
+
+}
+
+
+.hero h1 {
+
+  margin: 0;
+
+  font-size: 44px;
+
+  line-height: 1.05;
+
+  letter-spacing: -2px;
+
+}
+
+
+.hero-subtitle {
+
+  margin: 14px 0 0;
+
+  font-size: 16px;
+
+  opacity: .9;
+
+}
+
+
+.route-pill {
+
+  display: inline-flex;
+
+  width: fit-content;
+
+  margin-top: 22px;
+
+  padding: 10px 15px;
+
+  background: rgba(255,255,255,.12);
+
+  border: 1px solid rgba(255,255,255,.25);
+
+  border-radius: 999px;
+
+  backdrop-filter: blur(10px);
+
+  font-size: 12px;
+
+}
+
+
+/* =====================================================
+   USER BAR
+===================================================== */
+
+.user-bar {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin: 16px 16px 0;
+
+  padding: 12px 14px;
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+  border-radius: 15px;
+
+  box-shadow: var(--shadow);
+
+}
+
+
+.user-role {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+
+}
+
+
+.role-badge {
+
+  padding: 4px 8px;
+
+  color: white;
+
+  background: var(--sea-dark);
+
+  border-radius: 7px;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+}
+
+
+.role-badge.viewer {
+
+  background: #71878c;
+
+}
+
+
+.logout-button {
+
+  padding: 7px 10px;
+
+  color: var(--muted);
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  font-size: 11px;
+
+}
+
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+section {
+
+  padding: 22px 16px 0;
+
+}
+
+
+.section-title {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 13px;
+
+}
+
+
+.section-title h2 {
+
+  margin: 0;
+
+  font-size: 20px;
+
+}
+
+
+.section-title span {
+
+  color: var(--muted);
+
+  font-size: 12px;
+
+}
+
+
+/* =====================================================
+   OVERVIEW
+===================================================== */
+
+.overview {
+
+  display: grid;
+
+  grid-template-columns:
+
+    repeat(3, 1fr);
+
+  gap: 9px;
+
+}
+
+
+.stat {
+
+  padding: 15px 8px;
+
+  text-align: center;
+
+  background: rgba(255,255,255,.9);
+
+  border-radius: 18px;
+
+  box-shadow: var(--shadow);
+
+}
+
+
+.stat-icon {
+
+  font-size: 22px;
+
+}
+
+
+.stat-value {
+
+  margin-top: 4px;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+}
+
+
+.stat-label {
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+}
+
+
+/* =====================================================
+   ROUTE
+===================================================== */
+
+.route-card {
+
+  padding: 19px;
+
+  background: var(--card);
+
+  border-radius: 22px;
+
+  box-shadow: var(--shadow);
+
+}
+
+
+.route-line {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--sea-dark);
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+}
+
+
+.route-arrow {
+
+  color: #a9babc;
+
+}
+
+
+.route-note {
+
+  margin-top: 13px;
+
+  padding-top: 13px;
+
+  color: var(--muted);
+
+  border-top: 1px solid var(--border);
+
+  font-size: 13px;
+
+}
+
+
+/* =====================================================
+   EDIT BUTTON
+===================================================== */
+
+.edit-control {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  margin-top: 16px;
+
+}
+
+
+.edit-main-btn {
+
+  padding: 11px 17px;
+
+  color: white;
+
+  background: var(--sea-dark);
+
+  border: none;
+
+  border-radius: 12px;
+
+  box-shadow:
+
+    0 6px 15px
+
+    rgba(21,92,104,.2);
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+}
+
+
+.edit-main-btn.cancel {
+
+  color: var(--sea-dark);
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+}
+
+
+/* =====================================================
+   DAY CARD
+===================================================== */
+
+.day-card {
+
+  margin-bottom: 18px;
+
+  overflow: hidden;
+
+  background: var(--card);
+
+  border-radius: 24px;
+
+  box-shadow: var(--shadow);
+
+}
+
+
+.day-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 16px 17px;
+
+  color: white;
+
+  background:
+
+    linear-gradient(
+
+      135deg,
+
+      var(--sea),
+
+      var(--sea-dark)
+
+    );
+
+}
+
+
+.day-number {
+
+  width: 48px;
+
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  background: rgba(255,255,255,.16);
+
+  border: 1px solid rgba(255,255,255,.2);
+
+  border-radius: 15px;
+
+  font-size: 12px;
+
+  font-weight: 900;
+
+  line-height: 1.15;
+
+}
+
+
+.day-title {
+
+  font-size: 17px;
+
+  font-weight: 800;
+
+}
+
+
+.day-subtitle {
+
+  margin-top: 2px;
+
+  font-size: 12px;
+
+  opacity: .75;
+
+}
+
+
+.day-body {
+
+  padding: 17px;
+
+}
+
+
+/* =====================================================
+   VIEW MODE
+===================================================== */
+
+.schedule {
+
+  position: relative;
+
+}
+
+
+.schedule::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 16px;
+
+  bottom: 16px;
+
+  left: 14px;
+
+  width: 2px;
+
+  background: var(--border);
+
+}
+
+
+.schedule-item {
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 72px 1fr;
+
+  gap: 12px;
+
+  margin-bottom: 10px;
+
+}
+
+
+.schedule-item:last-child {
+
+  margin-bottom: 0;
+
+}
+
+
+.schedule-item::before {
+
+  content: "";
+
+  position: absolute;
+
+  z-index: 2;
+
+  top: 15px;
+
+  left: 9px;
+
+  width: 10px;
+
+  height: 10px;
+
+  background: var(--sea);
+
+  border: 3px solid var(--sea-light);
+
+  border-radius: 50%;
+
+}
+
+
+.view-time {
+
+  position: relative;
+
+  z-index: 3;
+
+  width: 67px;
+
+  padding-top: 9px;
+
+  color: var(--sea-dark);
+
+  text-align: center;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+}
+
+
+.view-content {
+
+  padding: 10px 11px;
+
+  background: #fbfdfc;
+
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+
+}
+
+
+.view-main {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 8px;
+
+}
+
+
+.view-icon {
+
+  width: 24px;
+
+  flex-shrink: 0;
+
+  font-size: 19px;
+
+}
+
+
+.view-title {
+
+  font-size: 15px;
+
+  font-weight: 800;
+
+}
+
+
+.view-desc {
+
+  margin-top: 3px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+
+}
+
+
+.stay-box {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 16px;
+
+  padding: 12px 14px;
+
+  color: #286a65;
+
+  background: #eef7f5;
+
+  border-radius: 14px;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+}
+
+
+.note-box {
+
+  margin-top: 12px;
+
+  padding: 13px 14px;
+
+  color: #735e35;
+
+  background: #fbf6ea;
+
+  border-radius: 14px;
+
+  font-size: 13px;
+
+}
+
+
+/* =====================================================
+   EDIT MODE
+===================================================== */
+
+.edit-panel {
+
+  margin-bottom: 16px;
+
+  padding: 14px;
+
+  background: #f7faf9;
+
+  border-radius: 16px;
+
+}
+
+
+.edit-field {
+
+  margin-bottom: 11px;
+
+}
+
+
+.edit-field:last-child {
+
+  margin-bottom: 0;
+
+}
+
+
+.field-label {
+
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+}
+
+
+.text-input,
+
+.textarea-input {
+
+  width: 100%;
+
+  padding: 10px 12px;
+
+  color: var(--text);
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+  border-radius: 11px;
+
+  outline: none;
+
+}
+
+
+.textarea-input {
+
+  min-height: 65px;
+
+  resize: vertical;
+
+}
+
+
+.text-input:focus,
+
+.textarea-input:focus {
+
+  border-color: var(--sea);
+
+  box-shadow:
+
+    0 0 0 3px
+
+    rgba(47,143,157,.12);
+
+}
+
+
+.edit-event {
+
+  display: grid;
+
+  grid-template-columns: 72px 1fr;
+
+  gap: 12px;
+
+  margin-bottom: 10px;
+
+}
+
+
+.time-input {
+
+  width: 67px;
+
+  padding: 8px 3px;
+
+  color: var(--sea-dark);
+
+  text-align: center;
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+}
+
+
+.edit-event-content {
+
+  padding: 11px;
+
+  background: #fbfdfc;
+
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+
+}
+
+
+.edit-row {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+}
+
+
+.icon-input {
+
+  width: 38px;
+
+  padding: 7px 3px;
+
+  text-align: center;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+}
+
+
+.title-input {
+
+  flex: 1;
+
+  min-width: 0;
+
+  padding: 8px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  outline: none;
+
+}
+
+
+.desc-input {
+
+  width: 100%;
+
+  margin-top: 8px;
+
+  padding: 8px;
+
+  color: var(--muted);
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  outline: none;
+
+  font-size: 12px;
+
+}
+
+
+.event-actions {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 5px;
+
+  margin-top: 8px;
+
+}
+
+
+.small-btn {
+
+  min-width: 30px;
+
+  height: 29px;
+
+  padding: 0 8px;
+
+  color: var(--muted);
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  font-size: 12px;
+
+}
+
+
+.small-btn:hover {
+
+  color: var(--sea-dark);
+
+  border-color: var(--sea);
+
+}
+
+
+.delete-btn:hover {
+
+  color: var(--danger);
+
+  border-color: var(--danger);
+
+}
+
+
+.add-event-btn {
+
+  width: 100%;
+
+  margin-top: 14px;
+
+  padding: 12px;
+
+  color: var(--sea-dark);
+
+  background: var(--sea-light);
+
+  border: 1px dashed var(--sea);
+
+  border-radius: 13px;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+}
+
+
+/* =====================================================
+   FLIGHT
+===================================================== */
+
+.flight-card {
+
+  padding: 21px;
+
+  color: white;
+
+  background:
+
+    linear-gradient(
+
+      135deg,
+
+      #193d48,
+
+      #286b73
+
+    );
+
+  border-radius: 24px;
+
+  box-shadow: var(--shadow);
+
+}
+
+
+.flight-label {
+
+  margin-bottom: 12px;
+
+  font-size: 10px;
+
+  letter-spacing: 2px;
+
+  opacity: .7;
+
+}
+
+
+.flight-route {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+}
+
+
+.airport {
+
+  font-size: 26px;
+
+  font-weight: 900;
+
+}
+
+
+.airport-name {
+
+  font-size: 12px;
+
+  opacity: .7;
+
+}
+
+
+.flight-arrow {
+
+  flex: 1;
+
+  text-align: center;
+
+  font-size: 18px;
+
+  opacity: .7;
+
+}
+
+
+.flight-note {
+
+  margin-top: 16px;
+
+  padding-top: 13px;
+
+  border-top: 1px solid rgba(255,255,255,.18);
+
+  font-size: 13px;
+
+  opacity: .8;
+
+}
+
+
+/* =====================================================
+   TIPS
+===================================================== */
+
+.tip-list {
+
+  display: grid;
+
+  gap: 10px;
+
+}
+
+
+.tip {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  background: white;
+
+  border-radius: 17px;
+
+  box-shadow:
+
+    0 7px 20px
+
+    rgba(20,65,75,.06);
+
+}
+
+
+.tip-icon {
+
+  flex-shrink: 0;
+
+  font-size: 21px;
+
+}
+
+
+.tip-text {
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+}
+
+
+.tip-text strong {
+
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: var(--text);
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+  padding: 35px 20px 20px;
+
+  color: var(--muted);
+
+  text-align: center;
+
+  font-size: 12px;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (min-width: 600px) {
+
+  body {
+
+    padding: 20px 0;
+
+  }
+
+
+  .hero {
+
+    border-radius: 32px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     LOGIN SCREEN
+===================================================== -->
+
+<div id="login-screen">
+
+  <div class="login-box">
+
+
+<div class="login-logo">
+
+  🌴
+
+</div>
+
+
+<h1>
+
+  JEJU ISLAND
+
+</h1>
+
+
+<div class="login-subtitle">
+
+  6 DAYS · 5 NIGHTS · PRIVATE TRIP
+
+</div>
+
+
+<div class="password-wrapper">
+
+
+  <input
+
+    id="password-input"
+
+    type="password"
+
+    placeholder="輸入密碼"
+
+    autocomplete="off"
+
+  >
+
+
+  <button
+
+    class="password-toggle"
+
+    onclick="togglePassword()"
+
+    type="button"
+
+  >
+
+    👁️
+
+  </button>
+
+
+</div>
+
+
+<button
+
+  class="login-button"
+
+  onclick="login()"
+
+>
+
+  進入行程
+
+</button>
+
+
+<div
+
+  id="login-error"
+
+  class="login-error"
+
+></div>
+
+
+<div class="login-hint">
+
+  🔐 Private Travel Plan
+
+</div>
+
+
+  </div>
+
+</div>
+
+<!-- =====================================================
+     MAIN APP
+===================================================== -->
+
+<div id="app">
+
+  <main class="app">
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+
+  <div class="hero-content">
+
+
+    <div class="eyebrow">
+
+      6 DAYS · 5 NIGHTS · ROAD TRIP
+
+    </div>
+
+
+    <h1>
+
+      JEJU<br>
+
+      ISLAND
+
+    </h1>
+
+
+    <p class="hero-subtitle">
+
+      一台車，沿著海岸線順時鐘繞島。
+
+    </p>
+
+
+    <div class="route-pill">
+
+      🚗 機場 → 城山 → 西歸浦 → 西北 → 濟州市
+
+    </div>
+
+
+  </div>
+
+
+</header>
+
+
+<!-- USER BAR -->
+
+<div class="user-bar">
+
+
+  <div class="user-role">
+
+
+    <span id="role-icon">
+
+      👀
+
+    </span>
+
+
+    <span
+
+      id="role-text"
+
+    >
+
+      查看模式
+
+    </span>
+
+
+    <span
+
+      id="role-badge"
+
+      class="role-badge viewer"
+
+    >
+
+      VIEWER
+
+    </span>
+
+
+  </div>
+
+
+  <button
+
+    class="logout-button"
+
+    onclick="logout()"
+
+  >
+
+    登出
+
+  </button>
+
+
+</div>
+
+
+<!-- OVERVIEW -->
+
+<section>
+
+
+  <div class="section-title">
+
+
+    <h2>
+
+      旅程概覽
+
+    </h2>
+
+
+    <span>
+
+      6D5N
+
+    </span>
+
+
+  </div>
+
+
+  <div class="overview">
+
+
+    <div class="stat">
+
+      <div class="stat-icon">
+
+        🚗
+
+      </div>
+
+      <div class="stat-value">
+
+        租車
+
+      </div>
+
+      <div class="stat-label">
+
+        自由移動
+
+      </div>
+
+    </div>
+
+
+    <div class="stat">
+
+      <div class="stat-icon">
+
+        🏡
+
+      </div>
+
+      <div class="stat-value">
+
+        民宿
+
+      </div>
+
+      <div class="stat-label">
+
+        5 晚
+
+      </div>
+
+    </div>
+
+
+    <div class="stat">
+
+      <div class="stat-icon">
+
+        🌊
+
+      </div>
+
+      <div class="stat-value">
+
+        順時鐘
+
+      </div>
+
+      <div class="stat-label">
+
+        沿海繞島
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+<!-- ROUTE -->
+
+<section>
+
+
+  <div class="section-title">
+
+
+    <h2>
+
+      整體路線
+
+    </h2>
+
+
+    <span>
+
+      Clockwise
+
+    </span>
+
+
+  </div>
+
+
+  <div class="route-card">
+
+
+    <div class="route-line">
+
+
+      <span>✈️ 機場</span>
+
+
+      <span class="route-arrow">→</span>
+
+
+      <span>🌅 城山</span>
+
+
+      <span class="route-arrow">→</span>
+
+
+      <span>🌴 西歸浦</span>
+
+
+      <span class="route-arrow">→</span>
+
+
+      <span>🌊 西北</span>
+
+
+      <span class="route-arrow">→</span>
+
+
+      <span>🏙️ 濟州市</span>
+
+
+    </div>
+
+
+    <div class="route-note">
+
+
+      最遠的城山先去，接著一路往西移動，最後回到機場附近。
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+<!-- EDIT BUTTON -->
+
+<section id="edit-control-section">
+
+
+  <div class="edit-control">
+
+
+    <button
+
+      id="edit-main-btn"
+
+      class="edit-main-btn"
+
+      onclick="toggleEditMode()"
+
+    >
+
+      ✏️ 編輯行程
+
+    </button>
+
+
+  </div>
+
+
+</section>
+
+
+<!-- DAILY SCHEDULE -->
+
+<section>
+
+
+  <div class="section-title">
+
+
+    <h2>
+
+      每日行程
+
+    </h2>
+
+
+    <span id="mode-label">
+
+      查看模式
+
+    </span>
+
+
+  </div>
+
+
+  <div id="days-container"></div>
+
+
+</section>
+
+
+<!-- FLIGHT -->
+
+<section>
+
+
+  <div class="section-title">
+
+
+    <h2>
+
+      航班猜測
+
+    </h2>
+
+
+    <span>
+
+      Estimated
+
+    </span>
+
+
+  </div>
+
+
+  <div class="flight-card">
+
+
+    <div class="flight-label">
+
+      MY GUESS
+
+    </div>
+
+
+    <div class="flight-route">
+
+
+      <div>
+
+        <div class="airport">
+
+          TPE
+
+        </div>
+
+
+        <div class="airport-name">
+
+          桃園
+
+        </div>
+
+      </div>
+
+
+      <div class="flight-arrow">
+
+        ✈︎ ───── ✈︎
+
+      </div>
+
+
+      <div style="text-align:right">
+
+
+        <div class="airport">
+
+          CJU
+
+        </div>
+
+
+        <div class="airport-name">
+
+          濟州
+
+        </div>
+
+
+      </div>
+
+
+    </div>
+
+
+    <div class="flight-note">
+
+
+      猜測：第一天早上抵達濟州，最後一天早上離開。
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+<!-- TIPS -->
+
+<section>
+
+
+  <div class="section-title">
+
+
+    <h2>
+
+      這趟旅程的重點
+
+    </h2>
+
+
+  </div>
+
+
+  <div class="tip-list">
+
+
+    <div class="tip">
+
+
+      <div class="tip-icon">
+
+        🧭
+
+      </div>
+
+
+      <div class="tip-text">
+
+
+        <strong>
+
+          先去最遠的地方
+
+        </strong>
+
+
+        第一晚直接住城山，之後一路往西。
+
+
+      </div>
+
+
+    </div>
+
+
+    <div class="tip">
+
+
+      <div class="tip-icon">
+
+        🏡
+
+      </div>
+
+
+      <div class="tip-text">
+
+
+        <strong>
+
+          西北連住兩晚
+
+        </strong>
+
+
+        不用每天整理行李，適合放慢節奏。
+
+
+      </div>
+
+
+    </div>
+
+
+    <div class="tip">
+
+
+      <div class="tip-icon">
+
+        🌦️
+
+      </div>
+
+
+      <div class="tip-text">
+
+
+        <strong>
+
+          濟州島要留彈性
+
+        </strong>
+
+
+        天氣與海況可能影響行程，不需要排太滿。
+
+
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+<footer>
+
+  JEJU ISLAND · 6 DAYS 5 NIGHTS<br>
+
+  Drive slowly. Stop often. Enjoy the island.
+
+</footer>
+
+
+  </main>
+
+</div>
+
+<script>
+
+/* =====================================================
+   PASSWORD CONFIGURATION
+=====================================================
+
+   目前使用 SHA-256 Hash。
+
+   重要：
+
+   這不是真正安全的後端登入。
+
+   因為這個 index.html 會公開在 GitHub Pages。
+
+   管理員密碼 Hash：
+   這裡放 Admin Password 的 SHA-256
+
+   查看密碼 Hash：
+   這裡放 Viewer Password 的 SHA-256
+
+===================================================== */
+
+
+/*
+   預設密碼：
+
+   Admin:
+   JejuAdmin2026!
+
+   Viewer:
+   JejuTrip2026!
+
+   下面的 Hash 已經先算好。
+
+*/
+
+
+const ADMIN_PASSWORD_HASH =
+
+  "da2193d95fd714f8f3c89180f3359e3afa26ae6f0d3a48b949aa60b633480a32";
+
+
+const VIEWER_PASSWORD_HASH =
+
+  "bd3648229a4bf9ddb4a99c396be8d42451fe575596e39253ba55e90d26a17305";
+
+
+/* =====================================================
+   預設旅程資料
+===================================================== */
+
+const DEFAULT_TRIP = [
+
+  {
+
+    day: 1,
+
+    title: "機場 → 東海岸 → 城山",
+
+    subtitle: "抵達濟州，開始順時鐘旅行",
+
+    stay: "城山",
+
+    note:
+
+      "今天不要排太滿。剛抵達又要取車，沿海慢慢開會比一直趕景點舒服。",
+
+    events: [
+
+      {
+
+        time: "10:00",
+
+        icon: "✈️",
+
+        title: "抵達濟州機場",
+
+        desc: "入境、取行李、準備開始旅程。"
+
+      },
+
+      {
+
+        time: "11:30",
+
+        icon: "🚗",
+
+        title: "取車",
+
+        desc: "辦理租車、確認車況、設定導航。"
+
+      },
+
+      {
+
+        time: "12:30",
+
+        icon: "🍜",
+
+        title: "午餐",
+
+        desc: "前往東海岸途中吃午餐。"
+
+      },
+
+      {
+
+        time: "13:30",
+
+        icon: "🏖️",
+
+        title: "咸德海灘",
+
+        desc: "作為第一個海邊景點，輕鬆開始旅程。"
+
+      },
+
+      {
+
+        time: "15:20",
+
+        icon: "🌊",
+
+        title: "月汀里 / 細花海岸",
+
+        desc: "沿著東海岸慢慢往南。"
+
+      },
+
+      {
+
+        time: "17:00",
+
+        icon: "🌅",
+
+        title: "涉地可支",
+
+        desc: "海岸景色很漂亮，適合下午或傍晚。"
+
+      },
+
+      {
+
+        time: "19:00",
+
+        icon: "🏡",
+
+        title: "Check-in 城山民宿",
+
+        desc: "整理行李、休息、晚餐。"
+
+      }
+
+    ]
+
+  },
+
+
+  {
+
+    day: 2,
+
+    title: "城山 → 東南部 → 西歸浦",
+
+    subtitle: "早起看日出，晚上住海邊城市",
+
+    stay: "西歸浦",
+
+    note:
+
+      "城山日出峰這天建議早起，之後行程可以保持彈性。",
+
+    events: [
+
+      {
+
+        time: "06:00",
+
+        icon: "⏰",
+
+        title: "起床",
+
+        desc: "準備前往城山日出峰。"
+
+      },
+
+      {
+
+        time: "06:30",
+
+        icon: "🌅",
+
+        title: "城山日出峰",
+
+        desc: "整趟旅程最值得早起的一天。"
+
+      },
+
+      {
+
+        time: "08:30",
+
+        icon: "🍳",
+
+        title: "早餐",
+
+        desc: "看完日出後吃早餐。"
+
+      },
+
+      {
+
+        time: "09:30",
+
+        icon: "🏘️",
+
+        title: "城邑民俗村",
+
+        desc: "感受濟州傳統聚落。"
+
+      },
+
+      {
+
+        time: "10:30",
+
+        icon: "🍊",
+
+        title: "橘子園 / 南部景點",
+
+        desc: "依照當天心情與天氣安排。"
+
+      },
+
+      {
+
+        time: "12:00",
+
+        icon: "🍜",
+
+        title: "午餐",
+
+        desc: "南部地區用餐。"
+
+      },
+
+      {
+
+        time: "13:30",
+
+        icon: "🌴",
+
+        title: "彈性景點",
+
+        desc: "留給臨時發現的景點。"
+
+      },
+
+      {
+
+        time: "15:00",
+
+        icon: "🚗",
+
+        title: "前往西歸浦",
+
+        desc: "慢慢往西南部移動。"
+
+      },
+
+      {
+
+        time: "16:00",
+
+        icon: "💧",
+
+        title: "正房瀑布",
+
+        desc: "濟州島代表性的瀑布景點。"
+
+      },
+
+      {
+
+        time: "18:00",
+
+        icon: "🏡",
+
+        title: "Check-in 西歸浦",
+
+        desc: "晚上在西歸浦市區吃飯。"
+
+      }
+
+    ]
+
+  },
+
+
+  {
+
+    day: 3,
+
+    title: "西歸浦 → 西南 → 西北",
+
+    subtitle: "移動日，沿著濟州南岸往西",
+
+    stay: "西北",
+
+    note:
+
+      "今天車程相對較長，不建議每個景點都硬塞進去。",
+
+    events: [
+
+      {
+
+        time: "09:00",
+
+        icon: "☕",
+
+        title: "起床 / 早餐",
+
+        desc: "慢慢開始今天的行程。"
+
+      },
+
+      {
+
+        time: "10:00",
+
+        icon: "🚗",
+
+        title: "Check-out 出發",
+
+        desc: "開始往西南方向移動。"
+
+      },
+
+      {
+
+        time: "10:40",
+
+        icon: "🌊",
+
+        title: "柱狀節理帶",
+
+        desc: "濟州島最經典的海岸地形。"
+
+      },
+
+      {
+
+        time: "12:00",
+
+        icon: "🍜",
+
+        title: "中文區午餐",
+
+        desc: "在中文區用餐。"
+
+      },
+
+      {
+
+        time: "13:30",
+
+        icon: "⛰️",
+
+        title: "山房山",
+
+        desc: "西南部的代表性地標。"
+
+      },
+
+      {
+
+        time: "14:30",
+
+        icon: "🌊",
+
+        title: "龍頭海岸",
+
+        desc: "視天氣與潮汐狀況決定是否前往。"
+
+      },
+
+      {
+
+        time: "17:00",
+
+        icon: "🚗",
+
+        title: "前往西北",
+
+        desc: "沿著西海岸往北移動。"
+
+      },
+
+      {
+
+        time: "19:00",
+
+        icon: "🏡",
+
+        title: "Check-in 西北民宿",
+
+        desc: "晚上休息、吃晚餐。"
+
+      }
+
+    ]
+
+  },
+
+
+  {
+
+    day: 4,
+
+    title: "西北自由探索日",
+
+    subtitle: "不用搬行李，慢慢玩",
+
+    stay: "西北",
+
+    note:
+
+      "這天是整趟旅程最適合看到喜歡的地方就停下來的一天。",
+
+    events: [
+
+      {
+
+        time: "09:00",
+
+        icon: "☀️",
+
+        title: "起床",
+
+        desc: "不用趕著 Check-out。"
+
+      },
+
+      {
+
+        time: "10:00",
+
+        icon: "🍳",
+
+        title: "早餐 / 出發",
+
+        desc: "慢慢開始西北海岸的一天。"
+
+      },
+
+      {
+
+        time: "10:30",
+
+        icon: "🏖️",
+
+        title: "挾才海灘",
+
+        desc: "西北海岸經典海灘。"
+
+      },
+
+      {
+
+        time: "12:00",
+
+        icon: "🍜",
+
+        title: "午餐",
+
+        desc: "海邊或翰林一帶用餐。"
+
+      },
+
+      {
+
+        time: "13:30",
+
+        icon: "🏖️",
+
+        title: "金陵海灘",
+
+        desc: "海水與風景都很漂亮。"
+
+      },
+
+      {
+
+        time: "15:00",
+
+        icon: "☕",
+
+        title: "咖啡廳 / 自由時間",
+
+        desc: "這天可以把節奏放慢。"
+
+      },
+
+      {
+
+        time: "17:00",
+
+        icon: "🌅",
+
+        title: "涯月海岸",
+
+        desc: "安排一個舒服的海邊夕陽。"
+
+      },
+
+      {
+
+        time: "19:00",
+
+        icon: "🍽️",
+
+        title: "晚餐",
+
+        desc: "回住宿附近吃飯。"
+
+      }
+
+    ]
+
+  },
+
+
+  {
+
+    day: 5,
+
+    title: "西北 → 北岸 → 濟州市",
+
+    subtitle: "最後一晚，回到機場附近",
+
+    stay: "濟州市 / 機場附近",
+
+    note:
+
+      "如果回程航班很早，最後一晚住機場附近會比較安心。",
+
+    events: [
+
+      {
+
+        time: "09:00",
+
+        icon: "☀️",
+
+        title: "起床",
+
+        desc: "最後一天慢慢整理行李。"
+
+      },
+
+      {
+
+        time: "10:00",
+
+        icon: "🚗",
+
+        title: "Check-out",
+
+        desc: "開始往濟州市方向移動。"
+
+      },
+
+      {
+
+        time: "10:30",
+
+        icon: "🌊",
+
+        title: "西北最後景點",
+
+        desc: "補逛前幾天沒逛完的地方。"
+
+      },
+
+      {
+
+        time: "12:00",
+
+        icon: "🍜",
+
+        title: "午餐",
+
+        desc: "最後一頓西北地區午餐。"
+
+      },
+
+      {
+
+        time: "13:30",
+
+        icon: "🚗",
+
+        title: "前往濟州市",
+
+        desc: "慢慢往機場方向移動。"
+
+      },
+
+      {
+
+        time: "14:30",
+
+        icon: "🌊",
+
+        title: "道頭 / 龍頭岩",
+
+        desc: "靠近濟州市的海岸景點。"
+
+      },
+
+      {
+
+        time: "16:00",
+
+        icon: "🚙",
+
+        title: "還車",
+
+        desc: "預留還車與接駁時間。"
+
+      },
+
+      {
+
+        time: "17:30",
+
+        icon: "🏡",
+
+        title: "Check-in 濟州市",
+
+        desc: "吃最後一頓晚餐。"
+
+      }
+
+    ]
+
+  }
+
+];
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let tripData = loadTrip();
+
+let currentRole = null;
+
+let isEditing = false;
+
+
+/* =====================================================
+   HASH
+===================================================== */
+
+async function sha256(text) {
+
+  const encoder = new TextEncoder();
+
+  const data = encoder.encode(text);
+
+  const hashBuffer =
+
+    await crypto.subtle.digest(
+
+      "SHA-256",
+
+      data
+
+    );
+
+
+  const hashArray =
+
+    Array.from(
+
+      new Uint8Array(
+
+        hashBuffer
+
+      )
+
+    );
+
+
+  return hashArray
+
+    .map(
+
+      byte =>
+
+        byte
+
+          .toString(16)
+
+          .padStart(2, "0")
+
+    )
+
+    .join("");
+
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+async function login() {
+
+
+  const input =
+
+    document
+
+      .getElementById(
+
+        "password-input"
+
+      );
+
+
+  const error =
+
+    document
+
+      .getElementById(
+
+        "login-error"
+
+      );
+
+
+  const password =
+
+    input.value;
+
+
+  if (!password) {
+
+    error.textContent =
+
+      "請輸入密碼。";
+
+    return;
+
+  }
+
+
+  const hash =
+
+    await sha256(
+
+      password
+
+    );
+
+
+  if (
+
+    hash ===
+
+    ADMIN_PASSWORD_HASH
+
+  ) {
+
+    currentRole =
+
+      "admin";
+
+  }
+
+  else if (
+
+    hash ===
+
+    VIEWER_PASSWORD_HASH
+
+  ) {
+
+    currentRole =
+
+      "viewer";
+
+  }
+
+  else {
+
+    error.textContent =
+
+      "密碼錯誤，請再試一次。";
+
+    input.value = "";
+
+    return;
+
+  }
+
+
+  sessionStorage.setItem(
+
+    "jejuRole",
+
+    currentRole
+
+  );
+
+
+  showApp();
+
+
+}
+
+
+/* =====================================================
+   SHOW APP
+===================================================== */
+
+function showApp() {
+
+
+  document
+
+    .getElementById(
+
+      "login-screen"
+
+    )
+
+    .style
+
+    .display =
+
+      "none";
+
+
+  document
+
+    .getElementById(
+
+      "app"
+
+    )
+
+    .style
+
+    .display =
+
+      "block";
+
+
+  updateRoleUI();
+
+
+  renderTrip();
+
+}
+
+
+/* =====================================================
+   ROLE UI
+===================================================== */
+
+function updateRoleUI() {
+
+
+  const editSection =
+
+    document
+
+      .getElementById(
+
+        "edit-control-section"
+
+      );
+
+
+  const roleIcon =
+
+    document
+
+      .getElementById(
+
+        "role-icon"
+
+      );
+
+
+  const roleText =
+
+    document
+
+      .getElementById(
+
+        "role-text"
+
+      );
+
+
+  const roleBadge =
+
+    document
+
+      .getElementById(
+
+        "role-badge"
+
+      );
+
+
+  if (
+
+    currentRole ===
+
+    "admin"
+
+  ) {
+
+
+    editSection.style.display =
+
+      "block";
+
+
+    roleIcon.textContent =
+
+      "👑";
+
+
+    roleText.textContent =
+
+      "管理員模式";
+
+
+    roleBadge.textContent =
+
+      "ADMIN";
+
+
+    roleBadge.classList.remove(
+
+      "viewer"
+
+    );
+
+
+  }
+
+  else {
+
+
+    editSection.style.display =
+
+      "none";
+
+
+    roleIcon.textContent =
+
+      "👀";
+
+
+    roleText.textContent =
+
+      "查看模式";
+
+
+    roleBadge.textContent =
+
+      "VIEWER";
+
+
+    roleBadge.classList.add(
+
+      "viewer"
+
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout() {
+
+
+  sessionStorage.removeItem(
+
+    "jejuRole"
+
+  );
+
+
+  currentRole =
+
+    null;
+
+
+  isEditing =
+
+    false;
+
+
+  document
+
+    .getElementById(
+
+      "app"
+
+    )
+
+    .style
+
+    .display =
+
+      "none";
+
+
+  document
+
+    .getElementById(
+
+      "login-screen"
+
+    )
+
+    .style
+
+    .display =
+
+      "flex";
+
+
+  document
+
+    .getElementById(
+
+      "password-input"
+
+    )
+
+    .value =
+
+      "";
+
+
+}
+
+
+/* =====================================================
+   PASSWORD VISIBILITY
+===================================================== */
+
+function togglePassword() {
+
+
+  const input =
+
+    document
+
+      .getElementById(
+
+        "password-input"
+
+      );
+
+
+  if (
+
+    input.type ===
+
+    "password"
+
+  ) {
+
+    input.type =
+
+      "text";
+
+  }
+
+  else {
+
+    input.type =
+
+      "password";
+
+  }
+
+}
+
+
+/* =====================================================
+   LOAD TRIP
+===================================================== */
+
+function loadTrip() {
+
+
+  const saved =
+
+    localStorage.getItem(
+
+      "jejuTripData"
+
+    );
+
+
+  if (saved) {
+
+
+    try {
+
+
+      return JSON.parse(
+
+        saved
+
+      );
+
+
+    }
+
+    catch (error) {
+
+
+      console.error(
+
+        "讀取行程資料失敗",
+
+        error
+
+      );
+
+
+    }
+
+  }
+
+
+  return structuredClone(
+
+    DEFAULT_TRIP
+
+  );
+
+}
+
+
+/* =====================================================
+   SAVE TRIP
+===================================================== */
+
+function saveTrip() {
+
+
+  localStorage.setItem(
+
+    "jejuTripData",
+
+    JSON.stringify(
+
+      tripData
+
+    )
+
+  );
+
+}
+
+
+/* =====================================================
+   RENDER
+===================================================== */
+
+function renderTrip() {
+
+
+  const container =
+
+    document
+
+      .getElementById(
+
+        "days-container"
+
+      );
+
+
+  container.innerHTML = "";
+
+
+  tripData.forEach(
+
+    (
+
+      day,
+
+      dayIndex
+
+    ) => {
+
+
+      container.appendChild(
+
+        createDayCard(
+
+          day,
+
+          dayIndex
+
+        )
+
+      );
+
+
+    }
+
+  );
+
+}
+
+
+/* =====================================================
+   CREATE DAY CARD
+===================================================== */
+
+function createDayCard(
+
+  day,
+
+  dayIndex
+
+) {
+
+
+  const card =
+
+    document.createElement(
+
+      "div"
+
+    );
+
+
+  card.className =
+
+    "day-card";
+
+
+  const header =
+
+    document.createElement(
+
+      "div"
+
+    );
+
+
+  header.className =
+
+    "day-header";
+
+
+  header.innerHTML = `
+
+    <div class="day-number">
+
+      DAY<br>
+
+      ${String(day.day).padStart(2, "0")}
+
+    </div>
+
+
+    <div>
+
+      <div class="day-title">
+
+        ${escapeHTML(day.title)}
+
+      </div>
+
+
+      <div class="day-subtitle">
+
+        ${escapeHTML(day.subtitle)}
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  const body =
+
+    document.createElement(
+
+      "div"
+
+    );
+
+
+  body.className =
+
+    "day-body";
+
+
+  if (
+
+    currentRole ===
+
+    "admin" &&
+
+    isEditing
+
+  ) {
+
+
+    body.appendChild(
+
+      createEditPanel(
+
+        day,
+
+        dayIndex
+
+      )
+
+    );
+
+
+    body.appendChild(
+
+      createEditMode(
+
+        day,
+
+        dayIndex
+
+      )
+
+    );
+
+  }
+
+  else {
+
+
+    body.appendChild(
+
+      createViewMode(
+
+        day
+
+      )
+
+    );
+
+  }
+
+
+  card.appendChild(
+
+    header
+
+  );
+
+
+  card.appendChild(
+
+    body
+
+  );
+
+
+  return card;
+
+}
+
+
+/* =====================================================
+   VIEW MODE
+===================================================== */
+
+function createViewMode(
+
+  day
+
+) {
+
+
+  const wrapper =
+
+    document.createElement(
+
+      "div"
+
+    );
+
+
+  const schedule =
+
+    document.createElement(
+
+      "div"
+
+    );
+
+
+  schedule.className =
+
+    "schedule";
+
+
+  day.events.forEach(
+
+    event => {
+
+
+      const item =
+
+        document.createElement(
+
+          "div"
+
+        );
+
+
+      item.className =
+
+        "schedule-item";
+
+
+      item.innerHTML = `
+
+        <div class="view-time">
+
+          ${escapeHTML(event.time)}
+
+        </div>
+
+
+        <div class="view-content">
+
+
+          <div class="view-main">
+
+
+            <div class="view-icon">
+
+              ${escapeHTML(event.icon)}
+
+            </div>
+
+
+            <div>
+
+
+              <div class="view-title">
+
+                ${escapeHTML(event.title)}
+
+              </div>
+
+
+              <div class="view-desc">
+
+                ${escapeHTML(event.desc)}
+
+              </div>
+
+
+            </div>
+
+
+          </div>
+
+
+        </div>
+
+      `;
+
+
+      schedule.appendChild(
+
+        item
+
+      );
+
+    }
+
+  );
+
+
+  const stay =
+
+    document.createElement(
+
+      "div"
+
+    );
+
+
+  stay.className =
+
+    "stay-box";
+
+
+  stay.innerHTML = `
+
+    🛏️ 今晚住宿：
+
+    <strong>
+
+      ${escapeHTML(day.stay)}
+
+    </strong>
+
+  `;
+
+
+  const note =
+
+    document.createElement(
+
+      "div"
+
+    );
+
+
+  note.className =
+
+    "note-box";
+
+
+  note.innerHTML = `
+
+    💡 ${escapeHTML(day.note)}
+
+  `;
+
+
+  wrapper.appendChild(
+
+    schedule
+
+  );
+
+
+  wrapper.appendChild(
+
+    stay
+
+  );
+
+
+  wrapper.appendChild(
+
+    note
+
+  );
+
+
+  return wrapper;
+
+}
+
+
+/* =====================================================
+   EDIT PANEL
+===================================================== */
+
+function createEditPanel(
+
+  day,
+
+  dayIndex
+
+) {
+
+
+  const panel =
+
+    document.createElement(
+
+      "div"
+
+    );
+
+
+  panel.className =
+
+    "edit-panel";
+
+
+  panel.innerHTML = `
+
+    <div class="edit-field">
+
+      <label class="field-label">
+
+        今日住宿
+
+      </label>
+
+
+      <input
+
+        class="text-input stay-input"
+
+        value="${escapeAttribute(day.stay)}"
+
+      >
+
+    </div>
+
+
+    <div class="edit-field">
+
+      <label class="field-label">
+
+        今日備註
+
+      </label>
+
+
+      <textarea
+
+        class="textarea-input note-input"
+
+      >${escapeHTML(day.note)}</textarea>
+
+
+</div>
+
+
+`;
+
+const stayInput =
+
+
+panel.querySelector(
+
+  ".stay-input"
+
+);
+
+
+const noteInput =
+
+
+panel.querySelector(
+
+  ".note-input"
+
+);
+
+
+stayInput.addEventListener(
+
+
+"input",
+
+function() {
+
+
+  tripData[dayIndex].stay =
+
+    this.value;
+
+
+  saveTrip();
+
+
+}
+
+
+);
+
+noteInput.addEventListener(
+
+
+"input",
+
+function() {
+
+
+  tripData[dayIndex].note =
+
+    this.value;
+
+
+  saveTrip();
+
+
+}
+
+
+);
+
+return panel;
+
+}
+
+/* =====================================================
+EDIT MODE
+===================================================== */
+
+function createEditMode(
+
+day,
+
+dayIndex
+
+) {
+
+const wrapper =
+
+
+document.createElement(
+
+  "div"
+
+);
+
+
+day.events.forEach(
+
+
+(
+
+  event,
+
+  eventIndex
+
+) => {
+
+
+  wrapper.appendChild(
+
+    createEditEvent(
+
+      event,
+
+      dayIndex,
+
+      eventIndex
+
+    )
+
+  );
+
+}
+
+
+);
+
+const addButton =
+
+
+document.createElement(
+
+  "button"
+
+);
+
+
+addButton.className =
+
+
+"add-event-btn";
+
+
+addButton.textContent =
+
+
+"＋ 新增行程";
+
+
+addButton.onclick =
+
+
+function() {
+
+
+  addEvent(
+
+    dayIndex
+
+  );
+
+
+};
+
+
+wrapper.appendChild(
+
+
+addButton
+
+
+);
+
+return wrapper;
+
+}
+
+/* =====================================================
+EDIT EVENT
+===================================================== */
+
+function createEditEvent(
+
+event,
+
+dayIndex,
+
+eventIndex
+
+) {
+
+const item =
+
+
+document.createElement(
+
+  "div"
+
+);
+
+
+item.className =
+
+
+"edit-event";
+
+
+const timeInput =
+
+
+document.createElement(
+
+  "input"
+
+);
+
+
+timeInput.type =
+
+
+"time";
+
+
+timeInput.className =
+
+
+"time-input";
+
+
+timeInput.value =
+
+
+event.time;
+
+
+timeInput.addEventListener(
+
+
+"change",
+
+function() {
+
+
+  tripData[dayIndex]
+
+    .events[eventIndex]
+
+    .time =
+
+    this.value;
+
+
+  saveTrip();
+
+
+}
+
+
+);
+
+const timeWrapper =
+
+
+document.createElement(
+
+  "div"
+
+);
+
+
+timeWrapper.appendChild(
+
+
+timeInput
+
+
+);
+
+const content =
+
+
+document.createElement(
+
+  "div"
+
+);
+
+
+content.className =
+
+
+"edit-event-content";
+
+
+const row =
+
+
+document.createElement(
+
+  "div"
+
+);
+
+
+row.className =
+
+
+"edit-row";
+
+
+const iconInput =
+
+
+document.createElement(
+
+  "input"
+
+);
+
+
+iconInput.className =
+
+
+"icon-input";
+
+
+iconInput.value =
+
+
+event.icon;
+
+
+iconInput.addEventListener(
+
+
+"input",
+
+function() {
+
+
+  tripData[dayIndex]
+
+    .events[eventIndex]
+
+    .icon =
+
+    this.value;
+
+
+  saveTrip();
+
+
+}
+
+
+);
+
+const titleInput =
+
+
+document.createElement(
+
+  "input"
+
+);
+
+
+titleInput.className =
+
+
+"title-input";
+
+
+titleInput.value =
+
+
+event.title;
+
+
+titleInput.addEventListener(
+
+
+"input",
+
+function() {
+
+
+  tripData[dayIndex]
+
+    .events[eventIndex]
+
+    .title =
+
+    this.value;
+
+
+  saveTrip();
+
+
+}
+
+
+);
+
+row.appendChild(
+
+
+iconInput
+
+
+);
+
+row.appendChild(
+
+
+titleInput
+
+
+);
+
+const descInput =
+
+
+document.createElement(
+
+  "input"
+
+);
+
+
+descInput.className =
+
+
+"desc-input";
+
+
+descInput.value =
+
+
+event.desc;
+
+
+descInput.addEventListener(
+
+
+"input",
+
+function() {
+
+
+  tripData[dayIndex]
+
+    .events[eventIndex]
+
+    .desc =
+
+    this.value;
+
+
+  saveTrip();
+
+
+}
+
+
+);
+
+const actions =
+
+
+document.createElement(
+
+  "div"
+
+);
+
+
+actions.className =
+
+
+"event-actions";
+
+
+const upButton =
+
+
+document.createElement(
+
+  "button"
+
+);
+
+
+upButton.className =
+
+
+"small-btn";
+
+
+upButton.textContent =
+
+
+"↑";
+
+
+upButton.onclick =
+
+
+function() {
+
+
+  moveEvent(
+
+    dayIndex,
+
+    eventIndex,
+
+    -1
+
+  );
+
+
+};
+
+
+const downButton =
+
+
+document.createElement(
+
+  "button"
+
+);
+
+
+downButton.className =
+
+
+"small-btn";
+
+
+downButton.textContent =
+
+
+"↓";
+
+
+downButton.onclick =
+
+
+function() {
+
+
+  moveEvent(
+
+    dayIndex,
+
+    eventIndex,
+
+    1
+
+  );
+
+
+};
+
+
+const deleteButton =
+
+
+document.createElement(
+
+  "button"
+
+);
+
+
+deleteButton.className =
+
+
+"small-btn delete-btn";
+
+
+deleteButton.textContent =
+
+
+"🗑️";
+
+
+deleteButton.onclick =
+
+
+function() {
+
+
+  deleteEvent(
+
+    dayIndex,
+
+    eventIndex
+
+  );
+
+
+};
+
+
+actions.appendChild(
+
+
+upButton
+
+
+);
+
+actions.appendChild(
+
+
+downButton
+
+
+);
+
+actions.appendChild(
+
+
+deleteButton
+
+
+);
+
+content.appendChild(
+
+
+row
+
+
+);
+
+content.appendChild(
+
+
+descInput
+
+
+);
+
+content.appendChild(
+
+
+actions
+
+
+);
+
+item.appendChild(
+
+
+timeWrapper
+
+
+);
+
+item.appendChild(
+
+
+content
+
+
+);
+
+return item;
+
+}
+
+/* =====================================================
+EDIT MODE TOGGLE
+===================================================== */
+
+function toggleEditMode() {
+
+if (
+
+
+currentRole !==
+
+"admin"
+
+
+) {
+
+
+return;
+
+
+}
+
+isEditing =
+
+
+!isEditing;
+
+
+const button =
+
+
+document
+
+  .getElementById(
+
+    "edit-main-btn"
+
+  );
+
+
+const label =
+
+
+document
+
+  .getElementById(
+
+    "mode-label"
+
+  );
+
+
+if (
+
+
+isEditing
+
+
+) {
+
+
+button.textContent =
+
+  "✓ 完成編輯";
+
+
+button.classList.add(
+
+  "cancel"
+
+);
+
+
+label.textContent =
+
+  "編輯模式";
+
+
+}
+
+else {
+
+
+button.textContent =
+
+  "✏️ 編輯行程";
+
+
+button.classList.remove(
+
+  "cancel"
+
+);
+
+
+label.textContent =
+
+  "查看模式";
+
+
+saveTrip();
+
+
+}
+
+renderTrip();
+
+}
+
+/* =====================================================
+ADD EVENT
+===================================================== */
+
+function addEvent(
+
+dayIndex
+
+) {
+
+tripData[dayIndex]
+
+
+.events
+
+.push({
+
+  time: "12:00",
+
+  icon: "📍",
+
+  title: "新的行程",
+
+  desc: "點擊文字修改"
+
+});
+
+
+saveTrip();
+
+renderTrip();
+
+}
+
+/* =====================================================
+DELETE EVENT
+===================================================== */
+
+function deleteEvent(
+
+dayIndex,
+
+eventIndex
+
+) {
+
+const event =
+
+
+tripData[dayIndex]
+
+  .events[eventIndex];
+
+
+const confirmDelete =
+
+
+confirm(
+
+  `確定要刪除「${event.title}」嗎？`
+
+);
+
+
+if (
+
+
+!confirmDelete
+
+
+) {
+
+
+return;
+
+
+}
+
+tripData[dayIndex]
+
+
+.events
+
+.splice(
+
+  eventIndex,
+
+  1
+
+);
+
+
+saveTrip();
+
+renderTrip();
+
+}
+
+/* =====================================================
+MOVE EVENT
+===================================================== */
+
+function moveEvent(
+
+dayIndex,
+
+eventIndex,
+
+direction
+
+) {
+
+const events =
+
+
+tripData[dayIndex]
+
+  .events;
+
+
+const newIndex =
+
+
+eventIndex +
+
+direction;
+
+
+if (
+
+
+newIndex < 0 ||
+
+newIndex >= events.length
+
+
+) {
+
+
+return;
+
+
+}
+
+[
+
+
+events[eventIndex],
+
+events[newIndex]
+
+
+] = [
+
+
+events[newIndex],
+
+events[eventIndex]
+
+
+];
+
+saveTrip();
+
+renderTrip();
+
+}
+
+/* =====================================================
+ESCAPE HTML
+===================================================== */
+
+function escapeHTML(
+
+value
+
+) {
+
+return String(
+
+
+value ?? ""
+
+
+)
+
+
+.replace(
+
+  /&/g,
+
+  "&amp;"
+
+)
+
+.replace(
+
+  /</g,
+
+  "&lt;"
+
+)
+
+.replace(
+
+  />/g,
+
+  "&gt;"
+
+)
+
+.replace(
+
+  /"/g,
+
+  "&quot;"
+
+)
+
+.replace(
+
+  /'/g,
+
+  "&#039;"
+
+);
+
+
+}
+
+function escapeAttribute(
+
+value
+
+) {
+
+return escapeHTML(
+
+
+value
+
+
+);
+
+}
+
+/* =====================================================
+ENTER KEY LOGIN
+===================================================== */
+
+document
+
+.getElementById(
+
+
+"password-input"
+
+
+)
+
+.addEventListener(
+
+
+"keydown",
+
+function(event) {
+
+
+  if (
+
+    event.key ===
+
+    "Enter"
+
+  ) {
+
+
+    login();
+
+  }
+
+}
+
+
+);
+
+/* =====================================================
+INITIALIZE
+===================================================== */
+
+(function init() {
+
+const savedRole =
+
+
+sessionStorage.getItem(
+
+  "jejuRole"
+
+);
+
+
+if (
+
+
+savedRole ===
+
+"admin" ||
+
+savedRole ===
+
+"viewer"
+
+
+) {
+
+
+currentRole =
+
+  savedRole;
+
+
+showApp();
+
+
+}
+
+})();
+
+</script>
+
+</body>
+
+</html>
